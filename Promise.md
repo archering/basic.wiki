@@ -9,7 +9,7 @@ Pyramid of Doom，以前处理异步问题是这样做的：回调内部再嵌�
 例子一
 
 比如，异步的去读取一个文件，读出文件里面的图片URL 地址，根据地址下载图片，并显示
-
+<pre>
 // 回调金字塔
 asyncOperation(function(fileURL){
   // 获取图片url
@@ -20,6 +20,7 @@ asyncOperation(function(fileURL){
       });
   });
 });
+</pre>
 
 引入 Promises 之后的代码
 promiseSomething()
@@ -36,11 +37,11 @@ promiseSomething()
 });
 
 Promises 将嵌套的 callback，改造成一系列的.then的连缀调用，去除了层层缩进的糟糕代码风格。 
-
+<pre>
 var promise = new Promise(function(resolve, reject) {
   // executor (the producing code, "singer")
 });
-
+</pre>
 The function passed to new Promise is called executor. When the promise is created, it’s called automatically.
 
 
@@ -59,6 +60,7 @@ Promise 也有一些缺点。首先，无法取消 Promise，一旦新建它就�
 promise 有一个 then 方法，then 方法可以接受 3 个函数作为参数。
 
 前两个函数对应 promise 的两种状态 fulfilled 和 rejected 的回调函数。第三个函数用于处理进度信息（对进度回调的支持是可选的）。
+<pre>
 promiseSomething().then(function(fulfilled){
         //当promise状态变成fulfilled时，调用此函数
     },function(rejected){
@@ -66,13 +68,13 @@ promiseSomething().then(function(fulfilled){
     },function(progress){
         //当返回进度信息时，调用此函数
     });
-
+</pre>
 
 Promise.all()，支持传入一个promises数组，当所有promises都完成时执行then
 
 如果说Primise.all是promise对象之间的“与”关系，那么Promise.race就是promise对象之间的“或”关系 （只要有一个完成 就执行）
 
-
+<pre>
 // ajax queue    类似  promise的 all 
 $.when($.ajax(options1), $.ajax(options2))  
     .then(function() {  
@@ -80,6 +82,6 @@ $.when($.ajax(options1), $.ajax(options2))
     }, function() {  
         console.error('There something wrong.');  
  });  
-
+</pre>
 
 
