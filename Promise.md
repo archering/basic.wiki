@@ -6,7 +6,6 @@ JS promise
 Promises 不是一种解决具体问题的算法，而是一种更好的代码组织模式.
 
 Pyramid of Doom，以前处理异步问题是这样做的：回调内部再嵌套回调
-例子一
 
 比如，异步的去读取一个文件，读出文件里面的图片URL 地址，根据地址下载图片，并显示
 <pre>
@@ -23,6 +22,7 @@ asyncOperation(function(fileURL){
 </pre>
 
 引入 Promises 之后的代码
+<pre>
 promiseSomething()
 .then(function(fileURL){
     // 获取图片url
@@ -35,9 +35,11 @@ promiseSomething()
 .then(function(){
     // // 处理返回的raw data 显示 图片     完成
 });
-
+</pre>
 Promises 将嵌套的 callback，改造成一系列的.then的连缀调用，去除了层层缩进的糟糕代码风格。 
 <pre>
+
+
 var promise = new Promise(function(resolve, reject) {
   // executor (the producing code, "singer")
 });
