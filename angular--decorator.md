@@ -6,22 +6,11 @@ Every directive is a special service inside AngularJS, you can override or modif
 方法二，Angular为我们提供了一种非常简单而优雅的方式来为service添加功能，它就是Angular中的decorator。
 
 ##实例
-<pre>
-<!doctype html>
-<html ng-app="Demo">
-<head>
-	<meta charset="utf-8" />
-	<title>Overriding Directive Definitions In AngularJS</title>
-</head>
-<body>
-	<h1>
-		Overriding Directive Definitions In AngularJS
-	</h1>
-	<div me>
-		This is a directive &lt;section&gt;!
-	</div>
-	<script type="text/javascript" src="../node_modules/angular/angular.min.js"></script>
-	<script type="text/javascript">
+<pre><code>
+&lt;body ng-app="Demo"&gt;
+	&lt;div me>This is a directive &lt;/div&gt;
+	&lt;script type="text/javascript" src="../node_modules/angular/angular.min.js">&lt;/script&gt;
+	&lt;script type="text/javascript"&gt;
 		var mod = angular.module( "Demo", [] );
 		mod
 			.directive("me",function sectionDirective() {
@@ -61,7 +50,8 @@ Every directive is a special service inside AngularJS, you can override or modif
 				return  [ randomDirective ];				
 			}
 		);
-	</script>
-</body>
-</html>
+	&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/code&gt;
 </pre>
