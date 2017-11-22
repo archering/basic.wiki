@@ -1,0 +1,1 @@
+Every directive is a special service inside AngularJS, you can override or modify any service in AngularJS
