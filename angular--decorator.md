@@ -55,3 +55,40 @@ Every directive is a special service inside AngularJS, you can override or modif
 &lt;/html&gt;
 &lt;/code&gt;
 </pre>
+
+### 或者这种
+
+<pre>
+<code>
+	module.directive("sisi", [function () {
+		return {
+			compile:function(element,attrs){
+				element.html("<button class='btn btn-info' ng-click='clickme()'>this is not me</button>")
+				return this.link;
+			},
+			link:function(scope,element){
+				scope.clickme = function(){
+					alert(123);
+				}
+			}
+		}
+		
+		
+	}]);
+
+	
+	module.decorator("sisiDirective",function($delegate){
+		var newsisi = $delegate[0];
+		newsisi.compile = function(element,attrs){
+			element.html("<button class='btn btn-danger' ng-click='clickme2()'>this is  me</button>");
+			return this.link;
+		};
+		newsisi.link = function(scope){
+			scope.clickme2 = function(){
+				alert(321);
+			}
+		}
+		return [newsisi];
+	});
+</code>
+</pre>
