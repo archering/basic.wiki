@@ -6,8 +6,10 @@ document.cookie = "key=" + encodeURIComponent(value) 写入cookie的
 cookie  = document.cookie
 cookie = "key=" + encodeURIComponent(value) 这样不会报错，但是写入不了cookie
 
+***
 
- You cannot read through cookies based on path using javascript.
+
+_** You cannot read through cookies based on path using javascript.**_
 
 cookie ，默认情况下，出于安全方面的考虑，只有与创建 cookie 的页面处于同一个目录或在创建cookie页面的子目录下的网页才可以访问。那么此时如果希望其父级或者整个网页都能够使用cookie，就需要进行路径的设置。
 
