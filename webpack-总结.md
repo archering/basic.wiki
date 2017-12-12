@@ -1,0 +1,23 @@
+## webpack核心功能：
+1. 模块划分
+2. 按照模块的依赖顺序将多个module合并成一个bundle文件，在浏览器上运行。
+
+## webpack支持目前已知的三种主要module系统
+1. commonJS
+2. AMD
+3. ES6(ES2015,import,export)
+
+
+## webpack的运行依赖一个webpack.config.js的配置文件。
+这个配置文件基本结构和关键点是：
+
+var config = {
+
+    entry:"./src/index.js",//入口文件地址 （相对路径，相对webpack.config.js）
+
+    output:{
+        path:path.resolve(__dirname,"dist"), //(绝对路径) 合并文件bundle.js 地址
+        filename:"bundle.js"//合并输出文件的名字
+    }
+
+}
