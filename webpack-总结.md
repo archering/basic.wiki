@@ -23,5 +23,5 @@ var config = {
 }
 
 
-##### _babel 是一个js库，用来将ES6，ES7 转成目前浏览器支持的ES5_
+##### _babel 是一个node编译库（Babel is a JavaScript compiler），用来将ES6，ES7 转成目前浏览器支持的ES5_
 ##### _webpack 是一个node程序 用js写成，作用是将多个划分好的模块（js文件）合并成一个bundle_
