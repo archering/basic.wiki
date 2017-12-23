@@ -22,6 +22,17 @@ var config = {
 
 }
 
-
+***
 ##### _babel 是一个node编译库（Babel is a JavaScript compiler），用来将ES6，ES7 转成目前浏览器支持的ES5_
 ##### _webpack 是一个node程序 用js写成，作用是将多个划分好的模块（js文件）合并成一个bundle_
+
+如何使用babel，先要知道三个物件
+
+babel-loader ： Teach babel how to work with webpack
+
+babel-core :   Knows how to take in code,parse it, and generate some output code (输入输出机制)
+
+babel-present-env: 更具具体的语法规则将ES6/7/8转成 ES5, (BABEL的本职工作)
+
+
+
