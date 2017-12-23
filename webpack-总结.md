@@ -32,7 +32,7 @@ babel-loader ： Teach babel how to work with webpack
 
 babel-core :   Knows how to take in code,parse it, and generate some output code (输入输出机制)
 
-babel-present-env: 更具具体的语法规则将ES6/7/8转成 ES5, (BABEL的本职工作)
+babel-preset-env: 根据具体的语法规则将ES6/7/8转成 ES5, (BABEL的本职工作)
 
 
 
