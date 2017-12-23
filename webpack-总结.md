@@ -39,6 +39,6 @@ webpack在它的配置文件中添加了一个module 属性，用于支持这种
 
 module.rules allows you to specify several loaders within your webpack configuration
 
-####webpack 可以同时支持在一个项目里面使用多个module system 
+#### webpack 可以同时支持在一个项目里面使用多个module system 
 
 
