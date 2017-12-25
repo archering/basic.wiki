@@ -41,4 +41,31 @@ webpack在它的配置文件中添加了一个module 属性，用于支持这种
 
 #### webpack 可以同时支持在一个项目里面使用多个module system 
 
+***
+
+```
+	module:{
+		rules:[
+			{
+				use:"babel-loader",
+				test:/\.js$/
+			},
+			{
+				use:["style-loader","css-loader"], //从右往左执行，先依赖css-loader处理，再依赖style-loader处理
+				test:/\.css$/
+			}
+		]
+	}
+```
+
+***
+ES6 中import 有两种：
+一种是引入并引用，需要module 显示的export default divi
+```
+import divi from "./divide"
+```
+另一种是引入并执行,不引用这里面的对象
+```
+import "./image_viewer";//引入并执行相关代码
+```
 
