@@ -42,7 +42,7 @@ webpack在它的配置文件中添加了一个module 属性，用于支持这种
 #### webpack 可以同时支持在一个项目里面使用多个module system 
 
 ***
-
+webpack   module
 ```
 	module:{
 		rules:[
