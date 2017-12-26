@@ -42,7 +42,7 @@ webpack在它的配置文件中添加了一个module 属性，用于支持这种
 #### webpack 可以同时支持在一个项目里面使用多个module system 
 
 ***
-webpack   module
+webpack   module(loader)
 ```
 	module:{
 		rules:[
@@ -68,4 +68,19 @@ import divi from "./divide"
 ```
 import "./image_viewer";//引入并执行相关代码
 ```
+
+***
+**plugins**
+
+webpack 提供的这个功能，Plugins range from bundle optimization and minification all the way to defining environment-like variables. （webpack的基本功能是将多个文件按照依赖加载顺序合并，plugins则提供了额外的功能，比如文件压缩，代码优化，分离文件,注释删除，变量替换等....）
+
+对应的在webpack.config.js  提供了相应的plugins选项， （1）首先你需要npm install 安装这个插件，（2）然后在webpack.config.js 引入require这个插件，最后在plugins选项中列出这个插件的实例。
+```
+  const webpack = require('webpack'); //to access built-in plugins
+
+  plugins: [
+    new webpack.optimize.UglifyJsPlugin()
+  ]
+```
+ 
 
