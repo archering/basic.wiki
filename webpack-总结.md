@@ -128,3 +128,5 @@ export default () => {
 }
 
 ```
+这种情况下打包，就会在dist 下面出现两个包，一个是bundle.js  一个是 0.bundle.js
+如果你在开发中有多个分段加载的js 则会生成0.bundle.js  1.bundle.js ....
