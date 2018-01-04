@@ -82,5 +82,19 @@ webpack 提供的这个功能，Plugins range from bundle optimization and minif
     new webpack.optimize.UglifyJsPlugin()
   ]
 ```
- 
+### 按需加载相应的js文件
+_首先说明一个属性publicPath_
+```
+var config = {
+
+    entry:"./src/index.js",//入口文件地址 （相对路径，相对webpack.config.js）
+
+    output:{
+        path:path.resolve(__dirname,"dist"), //(绝对路径) 合并文件bundle.js 地址
+        filename:"bundle.js",//合并输出文件的名字
+        publicPath:"./dist/"  // 这个变量对于打包合并后的文件分开存放，split 文件很有用，知道去哪里放这些文件
+    }
+
+}
+```
 
