@@ -7,7 +7,10 @@
 2. AMD
 3. ES6(ES2015,import,export)
 
-
+## 要使用webpack 必须先安装webpack  
+``` 
+ npm install webpack@2.* --save-dev
+```
 ## webpack的运行依赖一个webpack.config.js的配置文件。
 这个配置文件基本结构和关键点是：
 
