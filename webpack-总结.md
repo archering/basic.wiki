@@ -135,4 +135,15 @@ export default () => {
 如果你在开发中有多个分段加载的js 则会生成0.bundle.js  1.bundle.js ....
 >story: 随着项目越写越大，引入的第三方框架约来越多， 利用webpack 打包输出一个bundle坑定不行。 我们最基本的需求，比如把自己写的js文件打包成一个bundle，第三方库合并成一个bundle 已经是最近本的需求了。 这个就需要改变两个东西，（1）修改webpack.config.js  (2) 引入插件，分割bundle。 
 
-假设你的项目引入了多个 第三方库，
+### 改变的第一个地方
+```
+var config = {
+	entry:{
+		bundle:"./src/js/index.js",
+		vendor:['react','faker','redux'] //这里面是package.json 里面的所有dependencies 里面module
+	},
+	output:{
+		path:path.resolve(__dirname,"dist"),
+		filename:"[name].js"  //这里面变量[name] 就会从 entry 里面去取 key （bundle， vendor）生成相应的bundle.js vendor.js文件
+	}
+```
