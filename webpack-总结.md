@@ -98,3 +98,33 @@ var config = {
 }
 ```
 
+> 先说下story: （1）首先页面一加载，显示在页面上的是一个按钮(此时页面上只加载了一个bundle.js)。 （2）用户点击按钮后加载另一个文件（0.bundle.js），并在页面上渲染一副图片。
+
+> image_viewer_split.js
+
+```
+let button = document.createElement("button");
+button.innerHTML = "click me to show image";
+button.onclick = () => { //点击之后加载一个新的js 
+//System.import 回去服务端请求新的资源，返回一个promise， 这个方法类似fetch
+	System.import("./image_viewer_itself").then((module) =>{ 
+		module.default();
+	});
+}
+
+document.body.appendChild(button);
+```
+>image_viewer_itself.js
+```
+import "./css/image_viewer.css";// 1非js文件的import 都要加扩展名。 2 如果只是引入并执行文件，而不需要引用文件内容，可以只写引入地址 
+//programmatic API   如果想基于某些条件或等某个事件发生后再加载需要的模块
+//System.import方法  
+
+export default () => {
+	var img = document.createElement("img");
+	img.src = "http://lorempixel.com/200/200/";// 这是一个线上服务，可以获得随机的照片
+
+	document.body.appendChild(img);
+}
+
+```
