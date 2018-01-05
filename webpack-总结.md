@@ -147,3 +147,5 @@ var config = {
 		filename:"[name].js"  //这里面变量[name] 就会从 entry 里面去取 key （bundle， vendor）生成相应的bundle.js vendor.js文件
 	}
 ```
+
+>上面这种写法的结果会出现，打了两个bundle， bundle.js  和 vendor.js  但是bundle.js 里面还是包含了vendor.js 
