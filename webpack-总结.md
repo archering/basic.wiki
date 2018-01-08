@@ -149,3 +149,22 @@ var config = {
 ```
 
 >上面这种写法的结果会出现，打了两个bundle， bundle.js  和 vendor.js  但是bundle.js 里面还是包含了vendor.js 
+类似这个:
+```
+bundle.js  3.37 MB       0  [emitted]  [big]  bundle
+vendor.js  3.14 MB       1  [emitted]  [big]  vendor
+```
+>我们期望的是 把bundle.js里面包含的verdor部分删除，这就需要借助一个插件
+```
+	plugins:[
+		new webpack.optimize.CommonsChunkPlugin({ //这个不需要require webpack自带的
+			name:'vendor'  //要剔除的部分  和 entry 里面对应的key
+		})
+	]
+```
+结果如下,bundle.js变小了
+```
+bundle.js   228 kB       0  [emitted]         bundle
+vendor.js  3.14 MB       1  [emitted]  [big]  vendor
+
+```
