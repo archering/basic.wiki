@@ -1,4 +1,4 @@
-### Python 基础
+
 
 print("hello world")  // 控制台输出打印文字
 
