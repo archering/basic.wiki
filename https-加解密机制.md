@@ -1,5 +1,5 @@
 ## HTTPs加解密机制
-
+> https://tiptopsecurity.com/how-does-https-work-ssl-tls-explained/#!prettyPhoto  
 ### 名词解释:HTTPS & SSL/TSL 
 
 > https : Hyper Text Transfer Protocol over Secure Socket Layer     
