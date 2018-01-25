@@ -10,7 +10,10 @@
 
 Django是一个开放源代码的Web应用框架，由Python写成。用了MTV的软件设计模式，即模型M，视图V和T for template。 Django 包含以下6个大的功能模块
 
-![80F0F9D8-C213-4D14-8EC7-C606DD4024B3](C:\Users\z00384109\Desktop\80F0F9D8-C213-4D14-8EC7-C606DD4024B3.png)
+
+|  ORM  | URL MAPPING | Templates |
+| :---: | :---------: | :-------: |
+| Forms |    Admin    | Packages  |
 
 **pip的安装**
 
@@ -205,4 +208,4 @@ python manage.py runserver
 
 ⑨　打开浏览器, 访问: http://127.0.0.1:8000/，可以看到如下图所示， 成功！ (下面这个页面显示内容和安装的django版本有关)
 
-![20141209214444640](C:\Users\z00384109\Desktop\20141209214444640.png)
+![20141209214444640](http://5b0988e595225.cdn.sohucs.com/images/20170819/26edcb9f3bd24051b2d85228bf741716.jpeg)
