@@ -50,7 +50,7 @@
 	  "notifications", //Gives your extension access to the chrome.notifications API.
 	  "background",
 	  "nativeMessaging" //Gives your extension access to the native messaging API.
-   ] 
+   ]  
 }
 ```
 
@@ -74,7 +74,7 @@
 >
 >browser  action  浏览器级别的动作
 >
->content script 只能和页面进行交互， 浏览器级别的 点击，语言切换，tab切换 要通过chrome API 才能交互，这就用到了 background.js
+>content script 只能和指定的页面进行交互， 浏览器级别的 点击，语言切换，tab切换 要通过chrome API 才能交互，这就用到了 background.js
 
 
 
@@ -211,9 +211,82 @@ chrome.extension.onConnect.addListener(function(port) {
 
 
 
+**注意：**
 
+content script 是注入到页面的context中的，它不能和extension的其他部分进行通信。比如popup的点击动作想要触发当前活动页面（current active tab）DOM发生改变，popup和浏览器的通信。这些就需要借助message passing 机制进行交流了。 具体可以参看下面：
 
+https://developer.chrome.com/extensions/messaging#native-messaging
 
+> Communication between extensions and their content scripts works by using message passing. Either side can listen for messages sent from the other end, and respond on the same channel.
+
+(1)  [one-time requests](https://developer.chrome.com/extensions/messaging#simple)    对应的API     [runtime.sendMessage](https://developer.chrome.com/extensions/runtime#method-sendMessage) or [tabs.sendMessage](https://developer.chrome.com/extensions/tabs#method-sendMessage) . 
+
+> （1）这种通信机制仅仅用于解决，当你需要通知extension的其他部分一个信息（这个信息可以有返回，也可以不需要返回）。
+
+e.g
+
+```
+//Sending a request from a 【content script】 to 【extension 】
+chrome.runtime.sendMessage({greeting: "hello"}, function(response) {
+  console.log(response.farewell);
+});
+```
+
+```
+//Sending a request from the 【extension】（selected tab） to a 【content script】
+chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+  chrome.tabs.sendMessage(tabs[0].id, {greeting: "hello"}, function(response) {
+    console.log(response.farewell);
+  });
+});
+```
+
+无论从那个part发出消息，接收端的写法类似，如下:
+
+```
+chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
+    console.log(sender.tab ?"from a content script:" + sender.tab.url :
+                "from the extension");
+    if (request.greeting == "hello")
+      sendResponse({farewell: "goodbye"});
+  });
+```
+
+**(2)**   [long-lived connections](https://developer.chrome.com/extensions/messaging#connect)   对应的API [runtime.connect](https://developer.chrome.com/extensions/runtime#method-connect) or [tabs.connect](https://developer.chrome.com/extensions/tabs#method-connect)
+
+e.g
+
+```
+//open a channel from a content script, and send and listen for messages
+var port = chrome.runtime.connect({name: "knockknock"});
+port.postMessage({joke: "Knock knock"});
+port.onMessage.addListener(function(msg) {
+  if (msg.question == "Who's there?")
+    port.postMessage({answer: "Madame"});
+  else if (msg.question == "Madame who?")
+    port.postMessage({answer: "Madame... Bovary"});
+});
+```
+
+接收端 。那部分都行，backgound ，popup
+
+```
+chrome.runtime.onConnect.addListener(function(port) {
+  console.assert(port.name == "knockknock");
+  port.onMessage.addListener(function(msg) {
+    if (msg.joke == "Knock knock")
+      port.postMessage({question: "Who's there?"});
+    else if (msg.answer == "Madame")
+      port.postMessage({question: "Madame who?"});
+    else if (msg.answer == "Madame... Bovary")
+      port.postMessage({question: "I don't get it."});
+  });
+});
+```
+
+**(3)sending messages between different components in your extension, you can use the messaging API to communicate with other extensions**
+
+[runtime.onMessageExternal](https://developer.chrome.com/extensions/runtime#event-onMessageExternal) or [runtime.onConnectExternal](https://developer.chrome.com/extensions/runtime#event-onConnectExternal)
 
 最后为了开发的方便，chrome为extension提供了开发者模式
 
