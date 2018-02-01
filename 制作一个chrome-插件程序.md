@@ -44,13 +44,13 @@
     "default_icon": "icon.png" # 必须是png图片，19x19 即可，大图片会缩放
   },
   "permissions": [
-	  "activeTab",
-	  "tabs",
+	  "activeTab",// granted permissions according to the activeTab specification.
+	  "tabs",//Gives your extension access to privileged fields of the Tab objects 
 	  "storage",
-	  "notifications",
+	  "notifications", //Gives your extension access to the chrome.notifications API.
 	  "background",
-	  "nativeMessaging"
-   ]  
+	  "nativeMessaging" //Gives your extension access to the native messaging API.
+   ] 
 }
 ```
 
