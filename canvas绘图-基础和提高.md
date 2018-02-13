@@ -14,4 +14,9 @@ canvas 有三个方法
 getContex(id,any...args)
 toDataURL(optional,type,any....)
 toBlob(callback,any....)
-```
+```https://github.com/archering/basic/wiki/_new
+canvas 你可以做四件事
+（1）用基本的线条勾勒填充绘图
+（2）绘制字体
+（3）绘制图片
+（4）display video inside a canvas
