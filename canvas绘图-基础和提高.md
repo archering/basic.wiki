@@ -32,6 +32,8 @@ canvas 你可以做四件事
 globalCompositeOperation = type
 ```
 红色的圆是source（元件），蓝色的矩形是destination(目标件或者叫参照物)
+
+
 **source-over**　　这是默认设置，新图形会覆盖在原有内容之上。
 
 **![Image:Canvas_composite_srcovr.png](https://developer.mozilla.org/@api/deki/files/73/=Canvas_composite_srcovr.png)**
