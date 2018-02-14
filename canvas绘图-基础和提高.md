@@ -20,3 +20,61 @@ canvas 你可以做四件事
 （2）绘制字体
 （3）绘制图片
 （4）display video inside a canvas
+
+####canvas的高级概念
+
+组合composing
+
+```
+globalCompositeOperation = type
+```
+
+**source-over**　　这是默认设置，新图形会覆盖在原有内容之上。
+
+**![Image:Canvas_composite_srcovr.png](https://developer.mozilla.org/@api/deki/files/73/=Canvas_composite_srcovr.png)**
+
+**destination-over　　**会在原有内容之下绘制新图形。
+
+![Image:Canvas_composite_destovr.png](https://developer.mozilla.org/@api/deki/files/68/=Canvas_composite_destovr.png)
+
+**source-in**　　新图形会仅仅出现与原有内容重叠的部分。其它区域都变成透明的。
+
+![Image:Canvas_composite_srcin.png](https://developer.mozilla.org/@api/deki/files/71/=Canvas_composite_srcin.png)
+
+**destination-in　　**原有内容中与新图形重叠的部分会被保留，其它区域都变成透明的。
+
+![Image:Canvas_composite_destin.png](https://developer.mozilla.org/@api/deki/files/66/=Canvas_composite_destin.png)
+
+**source-out　　**结果是只有新图形中与原有内容不重叠的部分会被绘制出来。
+
+![Image:Canvas_composite_srcout.png](https://developer.mozilla.org/@api/deki/files/72/=Canvas_composite_srcout.png)
+
+**destination-out**　　原有内容中与新图形不重叠的部分会被保留。
+
+![Image:Canvas_composite_destout.png](https://developer.mozilla.org/@api/deki/files/67/=Canvas_composite_destout.png)
+
+**source-atop　　**新图形中与原有内容重叠的部分会被绘制，并覆盖于原有内容之上。
+
+![Image:Canvas_composite_srcatop.png](https://developer.mozilla.org/@api/deki/files/70/=Canvas_composite_srcatop.png)
+
+**destination-atop　　**原有内容中与新内容重叠的部分会被保留，并会在原有内容之下绘制新图形
+
+![Image:Canvas_composite_destatop.png](https://developer.mozilla.org/@api/deki/files/65/=Canvas_composite_destatop.png)
+
+**lighter　　**两图形中重叠部分作加色处理。
+
+![Image:Canvas_composite_lighten.png](https://developer.mozilla.org/@api/deki/files/69/=Canvas_composite_lighten.png)
+
+**darker　　**两图形中重叠的部分作减色处理。
+
+![Image:Canvas_composite_darken.png](https://developer.mozilla.org/@api/deki/files/64/=Canvas_composite_darken.png)
+
+**xor　　**重叠的部分会变成透明。
+
+![Image:Canvas_composite_xor.png](https://developer.mozilla.org/@api/deki/files/74/=Canvas_composite_xor.png)
+
+**copy**　　只有新图形会被保留，其它都被清除掉。
+
+![Image:Canvas_composite_copy.png](https://developer.mozilla.org/@api/deki/files/63/=Canvas_composite_copy.png)
+
+
