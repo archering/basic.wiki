@@ -14,12 +14,15 @@ canvas 有三个方法
 getContex(id,any...args)
 toDataURL(optional,type,any....)
 toBlob(callback,any....)
-```https://github.com/archering/basic/wiki/_new
+```
+
 canvas 你可以做四件事
 （1）用基本的线条勾勒填充绘图
 （2）绘制字体
 （3）绘制图片
 （4）display video inside a canvas
+
+***
 
 ####canvas的高级概念
 
@@ -28,7 +31,7 @@ canvas 你可以做四件事
 ```
 globalCompositeOperation = type
 ```
-
+红色的圆是source（元件），蓝色的矩形是destination(目标件或者叫参照物)
 **source-over**　　这是默认设置，新图形会覆盖在原有内容之上。
 
 **![Image:Canvas_composite_srcovr.png](https://developer.mozilla.org/@api/deki/files/73/=Canvas_composite_srcovr.png)**
