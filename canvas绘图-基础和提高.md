@@ -99,10 +99,52 @@ clip()
 ```
 
 ```
+1 function draw() {
+ 2   var ctx = document.getElementById('canvas').getContext('2d');
+ 3   ctx.fillRect(0,0,150,150);
+ 4   ctx.translate(75,75);
+ 5 
  6   // Create a circular clipping path
  7   ctx.beginPath();
  8   ctx.arc(0,0,60,0,Math.PI*2,true);
  9   ctx.clip();
+10 
+11   // draw background
+12   var lingrad = ctx.createLinearGradient(0,-75,0,75);
+13   lingrad.addColorStop(0, '#232256');
+14   lingrad.addColorStop(1, '#143778');
+15   
+16   ctx.fillStyle = lingrad;
+17   ctx.fillRect(-75,-75,150,150);
+18 
+19   // draw stars
+20   for (var j=1;j<50;j++){
+21     ctx.save();
+22     ctx.fillStyle = '#fff';
+23     ctx.translate(75-Math.floor(Math.random()*150),
+24                   75-Math.floor(Math.random()*150));
+25     drawStar(ctx,Math.floor(Math.random()*4)+2);
+26     ctx.restore();
+27   }
+28   
+29 }
+30 function drawStar(ctx,r){
+31   ctx.save();
+32   ctx.beginPath()
+33   ctx.moveTo(r,0);
+34   for (var i=0;i<9;i++){
+35     ctx.rotate(Math.PI/5);
+36     if(i%2 == 0) {
+37       ctx.lineTo((r/0.525731)*0.200811,0);
+38     } else {
+39       ctx.lineTo(r,0);
+40     }
+41   }
+42   ctx.closePath();
+43   ctx.fill();
+44   ctx.restore();
+45 }
 ```
 
+源代码引用自 https://www.cnblogs.com/hzj680539/p/5068487.html
 
