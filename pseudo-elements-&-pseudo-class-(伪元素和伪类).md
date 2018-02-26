@@ -1,6 +1,6 @@
 > A CSS pseudo-element is a keyword added to a selector that lets you style a specific **part of the selected element**(s).
 
-> 伪元素修饰的selector的一部分
+> 伪元素修饰的**selector的一部分**
 
 >  ::first-line 修饰的是selector的第一行
 如下的都是伪元素
