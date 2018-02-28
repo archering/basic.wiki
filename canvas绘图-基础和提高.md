@@ -24,6 +24,17 @@ canvas 你可以做四件事
 
 ***
 
+**beginPath 和 closePath 不是必须要写的，但是却很重要。**
+
+在canvas的会途中有一个很重要的currnt path的概念，就是当你绘图，current path 是那个寻路，我的画笔按照这个寻路去勾勒线条。
+beginPath指令会抛弃掉之前的指定的path，开始一个新path， 做个比喻，假设current_path是个变量，一开始有个默认值，当遇到指令beginPath()时，会从新给这个current_path赋值。
+不使用beginpath开始的绘图，在上色的时候会不断的叠加到原路径绘制的图形中 
+
+
+
+closePath 是另外一个指令，closepath体现在当你要画一个线条时，当stroke()执行后，拥有closePath() 的寻路会**闭合到起始点**。
+
+
 ####canvas的高级概念
 
 组合composing
