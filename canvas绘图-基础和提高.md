@@ -34,6 +34,7 @@ beginPath指令会抛弃掉之前的指定的path，开始一个新path， 做�
 
 closePath 是另外一个指令，closepath体现在当你要画一个线条时，当stroke()执行后，拥有closePath() 的寻路会**闭合到起始点**。
 
+> canvas是一个不可获取焦点的元素，所以，在canvas上新增键盘事件监听器是徒劳的.你应该监听document的键盘事件。
 
 ####canvas的高级概念
 
