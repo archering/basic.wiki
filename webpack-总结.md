@@ -25,6 +25,20 @@ var config = {
 
 }
 
+#### 运行webpck 有两种方式
+
+(1)如果你是全局安装的 webpack     
+``` npm install -g webpack ```
+那么你可以直接在命令行输入 ```webpack ``` 来运行程序
+
+（2）如果你是本地安装的webpack  需要在package.json 里面配置
+```
+scripts:{
+    "build":"webpack"
+}
+//然后在命令行输入
+npm run build  //来运行webpack程序
+```
 ***
 ##### _babel 是一个node编译库（Babel is a JavaScript compiler），用来将ES6，ES7 转成目前浏览器支持的ES5_
 ##### _webpack 是一个node程序 用js写成，作用是将多个划分好的模块（js文件）合并成一个bundle_
