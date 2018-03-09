@@ -40,8 +40,20 @@ scripts:{
 npm run build  //来运行webpack程序
 ```
 ***
+
+
 ##### _babel 是一个node编译库（Babel is a JavaScript compiler），用来将ES6，ES7 转成目前浏览器支持的ES5_
 ##### _webpack 是一个node程序 用js写成，作用是将多个划分好的模块（js文件）合并成一个bundle_
+
+### 先解释下webpack是啥 
+webpack仅仅能明白和理解纯javascript，要想使webpack能处理其他语言或者不同版本的语言，比如css（css-loader），typscript(ts-loader)，ES2016 ... 就需要一个预处理程序读取这些文件并将它们转成webpack能理解的东西。
+webpack在它的配置文件中添加了一个module 属性，用于支持这种特性，当然可以支持多个。webpack文档专门有一节说明这个和用法。
+
+**module.rules** allows you to specify several loaders within your webpack configuration
+
+**module 是webpack生成bundle之前预处理源程序的地方**
+
+例如下面webpack为了能够处理ES6的东西，就需要借助babel
 
 如何使用babel，先要知道三个物件
 
@@ -51,10 +63,7 @@ babel-core :   Knows how to take in code,parse it, and generate some output code
 
 babel-preset-env: 根据具体的语法规则将ES6/7/8转成 ES5, (BABEL的本职工作)
 
-webpack仅仅能明白和理解纯javascript，要想使webpack能处理其他语言或者不同版本的语言，比如css（css-loader），typscript(ts-loader)，ES2016 ... 就需要一个预处理程序读取这些文件并将它们转成webpack能理解的东西。
-webpack在它的配置文件中添加了一个module 属性，用于支持这种特性，当然可以支持多个。webpack文档专门有一节说明这个和用法。
 
-**module.rules** allows you to specify several loaders within your webpack configuration
 
 #### webpack 可以同时支持在一个项目里面使用多个module system 
 
