@@ -160,8 +160,9 @@ clip()
 
 源代码引用自 https://www.cnblogs.com/hzj680539/p/5068487.html
 
-###绘制箭头
+### 绘制箭头
 > 本质工作其实是画两条和原直线有一定夹角的短线。 需要的主要工作是 （1）计算需要画箭头的线的斜率 （2）计算箭头的两个端点  这个过程中需要用到很多三角函数的技术。
-可以参考下面这篇文章： （另外可以搜索国内的一篇文章）
+可以参考下面这篇文章： （另外可以搜索国内csdn的一篇文章）
+
 [http://www.dbp-consulting.com/tutorials/canvas/CanvasArrow.html](http://www.dbp-consulting.com/tutorials/canvas/CanvasArrow.html)
 
