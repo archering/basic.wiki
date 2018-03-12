@@ -272,3 +272,16 @@ let getTempItem = id => ({ id: id, name: "Temp" });
 ```
 let fn = () => void doesNotReturn();
 ```
+#### 正常的箭头函数怎么写
+```
+let hello = (a,b) => { 
+  a = a*3;  
+  b = a*b;   
+  console.log(a + b);  
+return a+b + 1;  
+}
+
+
+//执行
+hello(1,2);// return 10 
+```
