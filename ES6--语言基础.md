@@ -46,10 +46,68 @@ $ npm install --save-dev babel-preset-react
 
 
 #### ES6新增let，const 和块级作用域
+const 常量是块级作用域;此声明创建一个常量，其作用域可以是全局或本地声明的块。 与var变量不同，全局常量不会变为窗口对象window(最顶层对象global)的属性。声明后必须立即初始化，初始化后不能修改。
 
+let 声明一个作用域被限制在块级中的变量、语句或者表达式。与var关键字不同的是，它声明的变量只能是全局或者整个函数块的; 和var 不同，像if-else ，function， switch 这样的块都可以阻断let声明变量的延续，**let并不会像var一样在全局对象上创造一个属性**。不会声明前置。
+```
+function varTest() {
+  var x = 1;
+  if (true) {
+    var x = 2;  // 同样的变量!
+    console.log(x);  // 2
+  }
+  console.log(x);  // 2
+}
 
+function letTest() {
+  let x = 1;
+  if (true) {
+    let x = 2;  // 不同的变量
+    console.log(x);  // 2
+  }
+  console.log(x);  // 1
+```
+var 函数作用域，**会声明前置**，**会给全局对象window创建属性**。
 
-
+块状作用域的可视化理解 ：块语句（或其他语言的复合语句）用于组合零个或多个语句。该块由一对__大括号__界定，可以是labelled：
+```
+let x = 1;
+{
+  let x = 2;
+}
+console.log(x); // 输出 1
+```
+下面的代码如果使用var，最后输出的是10。
+````
+var a = [];
+for (var i = 0; i < 10; i++) {
+  a[i] = function () {
+    console.log(i);
+  };
+}
+a[6](); // 10
+````
+如果使用let，声明的变量仅在块级作用域内有效，最后输出的是 6。
+```
+var a = [];
+for (let i = 0; i < 10; i++) {
+  a[i] = function () {
+    console.log(i);
+  };
+}
+a[6](); // 6
+```
+for循环还有一个特别之处，就是设置循环变量的那部分是一个**父作用域**，而循环体内部是一个**单独的子作用域**。
+```
+for (let i = 0; i < 3; i++) {
+  let i = 'abc';
+  console.log(i);
+}
+// abc
+// abc
+// abc
+```
+上面代码正确运行，**输出了 3 次abc**。这表明函数内部的变量i与循环变量i不在同一个作用域，有各自单独的作用域。
 箭头函数 Arrow Functions
 
 当你只需要一个只有一个参数的简单函数时，可以使用新标准中的箭头函数，它的语法非常简单：标识符=>表达式
