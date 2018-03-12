@@ -322,3 +322,69 @@ class Point {
 //typeof Point // "function"   // 可以看到这个 class 顶一个point 就是function
 ```
 
+#### ES6 的 module 系统和 import export
+> 一个模块就是一个独立的文件。该文件内部的所有变量，外部无法获取
+ES6 模块的设计思想是尽量的静态化，使得编译时就能确定模块的依赖关系，以及输入和输出的变量。CommonJS 和 AMD 模块，都只能在运行时确定这些东西.
+> CommonJS 和 AMD 加载都是在运行时，加载整个对象（模块即对象），然后在取对象的具体成员进行操作，
+> ES6模块不是对象，而且ES6模块的是编译时加载，即在编译期决定需要模块的那部分内容，按需加载，在运行期这些模块已经加载好了。
+> ES6 的模块自动采用严格模式，不管你有没有在模块头部加上"use strict";。
+
+#### export
+> export命令用于规定模块的对外接口
+e.g
+
+**profile.js文件，保存了用户信息, ES6 将其视为一个模块，里面用export命令对外部输出了三个变量**。
+```
+// profile.js
+var firstName = 'Michael';
+var lastName = 'Jackson';
+var year = 1958;
+
+export {firstName, lastName, year};
+```
+**export命令除了输出变量，还可以输出函数或类（class）**。 只要是这个module的成员都可以输出
+```
+export function multiply(x, y) {
+  return x * y;
+};
+```
+**通常情况下，export输出的变量就是本来的名字，但是可以使用as关键字重命名**。
+```
+function v1() { ... }
+function v2() { ... }
+
+export {
+  v1 as streamV1,
+  v2 as streamV2,
+  v2 as streamLatestVersion
+};
+```
+
+需要特别注意的是，**export命令规定的是对外的接口**，必须与模块内部的变量建立一一对应关系。
+```
+// 报错
+export 1;
+
+// 报错
+var m = 1;
+export m;
+```
+上面两种写法都会报错，因为没有提供对外的接口。**第一种写法直接输出** 1，**第二种写法通过变量m，还是直接输出 1。> > > 1只是一个值，不是接口**。正确的写法是下面这样。
+```
+// 写法一
+export var m = 1;
+
+// 写法二
+var m = 1;
+export {m};
+
+// 写法三
+var n = 1;
+export {n as m};
+
+```
+#### import 命令
+> 使用export命令定义了模块的对外接口以后，其他 JS 文件就可以通过import命令加载这个模块。
+
+
+
