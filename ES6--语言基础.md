@@ -178,12 +178,49 @@ bar // "bbb"
 ```
 对象的解构与数组有一个重要的不同。**数组的元素是按次序排列的**，_变量的取值由它的位置决定_；而**对象的属性没有次序，变量必须与属性同名**，才能取到正确的值。
 
+***
 
-当你只需要一个只有一个参数的简单函数时，可以使用新标准中的箭头函数，它的语法非常简单：标识符=>表达式
+#### ES6 的函数变化非常大
+（1） ES6 允许为函数的参数设置默认值 ,定义了默认值的参数，应该是函数的尾参数
+```
+function log(x, y = 'World') {
+  console.log(x, y);
+}
+//参数变量x是默认声明的，在函数体中，不能用let或const再次声明，否则会报错。
+```
+使用参数默认值时，函数不能有同名参数。
+```
+// 不报错
+function foo(x, x, y) {
+  // ...
+}
 
-    // ES5
-    var selected = allJobs.filter(function (job) {
-      return job.isSelected();
-    });
-    // ES6
-    var selected = allJobs.filter(job => job.isSelected());
+// 报错
+function foo(x, x, y = 1) {
+  // ...
+}
+```
+指定了默认值以后，函数的length属性，将返回没有指定默认值的参数个数
+
+(2) ES6 引入 rest 参数（形式为...变量名）, 不知道有几个具体的参数， 和Actionscript 一样;rest 参数之后不能再有其他参数,函数的length属性，不包括 rest 参数
+```
+function add(...values) {
+  let sum = 0;
+
+  for (var val of values) {
+    sum += val;
+  }
+
+  return sum;
+}
+
+add(2, 5, 3) // 10
+```
+
+从 ES5 开始，函数内部可以设定为严格模式。
+
+function doSomething(a, b) {
+  'use strict';
+  // code
+}
+ES2016 做了一点修改，规定只要函数参数使用了**默认值、解构赋值、或者扩展运算符**，那么函数内部就不能显式设定为严格模式，否则会报错
