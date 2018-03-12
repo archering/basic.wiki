@@ -285,3 +285,40 @@ return a+b + 1;
 //执行
 hello(1,2);// return 10 
 ```
+
+
+### ES6 class 
+ES6 提供了更接近传统语言的写法，引入了 Class（类）这个概念，作为对象的_**模板**_。
+ES6 的class可以看作只是一个语法糖（syntax sugar） 即换了一种形式的语法包装，实际还是function那一套。
+例子说明，如果用class 实现编写同一段代码
+```
+function Point(x, y) {
+  this.x = x;
+  this.y = y;
+}
+
+Point.prototype.toString = function () {
+  return '(' + this.x + ', ' + this.y + ')';
+};
+
+var p = new Point(1, 2);
+```
+```
+//定义类
+class Point {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  //定义“class”的方法的时候，前面不需要加上function这个关键字
+  toString() {
+    return '(' + this.x + ', ' + this.y + ')';
+  }
+}
+
+
+
+//typeof Point // "function"   // 可以看到这个 class 顶一个point 就是function
+```
+
