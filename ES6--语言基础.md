@@ -224,3 +224,51 @@ function doSomething(a, b) {
   // code
 }
 ES2016 做了一点修改，规定只要函数参数使用了**默认值、解构赋值、或者扩展运算符**，那么函数内部就不能显式设定为严格模式，否则会报错
+
+(3) **箭头函数 **   ；ES6 允许使用“箭头”（=>）定义函数
+```
+var f = v => v;  
+//f 函数名 
+// v 参数
+// =>  回调函数  function(){}
+//箭头后的 v  返回值  相当于  return v；
+```
+上面的箭头函数等同于：
+```
+var f = function(v) {
+  return v;
+};
+```
+##### 下面逐个说箭头函数的 “参数部分”   和 “代码块部分”
+
+如果箭头函数不需要参数或需要多个参数，就使用一个圆括号代表参数部分
+```
+var f = () => 5;
+// 等同于
+var f = function () { return 5 };
+
+var sum = (num1, num2) => num1 + num2;
+// 等同于
+var sum = function(num1, num2) {
+  return num1 + num2;
+};
+```
+
+如果箭头函数的代码块部分多于一条语句，就要使用大括号将它们括起来，并且使用return语句返回。
+```
+var sum = (num1, num2) => { return num1 + num2; }
+```
+由于大括号被解释为代码块，所以如果箭头函数直接返回一个对象{ id: id, name: "Temp" }，必须在对象外面加上括号，否则会报错。
+```
+// 报错
+let getTempItem = id => { id: id, name: "Temp" };
+
+// 不报错
+let getTempItem = id => ({ id: id, name: "Temp" });
+```
+**箭头函数导致this总是指向函数定义生效时所在的对象**
+
+如果箭头函数只有一行语句，且不需要返回值，**可以**采用下面的写法，就不用写大括号了。
+```
+let fn = () => void doesNotReturn();
+```
