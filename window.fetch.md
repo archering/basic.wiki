@@ -10,7 +10,8 @@ var prom = window.fetch(url,{
         headers:{
             contentType: 'application/json;charset=utf-8'
         },
-        //默认为omit,忽略的意思，也就是不带cookie;还有两个参数，same-origin，意思就是同源请求带cookie；include,表示无论跨域还是同源请求都会带cookie        
+        //默认为omit,忽略的意思，也就是不带cookie;还有两个参数，same-origin，意思就是同源请求带cookie；
+        //  include,表示无论跨域还是同源请求都会带cookie        
         credentials:"same-origin"
     });
 
