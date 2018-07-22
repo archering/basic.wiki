@@ -1,6 +1,7 @@
 
 window.fetch
 基于 Promise 设计不能 abort
+
 默认情况下，fetch并不会发送任何的本地的cookie到服务端，注意，如果服务端依靠Session进行用户控制的话要默认开启Cookie
 ```  
 var prom = window.fetch(url,{
