@@ -12,7 +12,10 @@ var prom = window.fetch(url,{
         },
         //默认为omit,忽略的意思，也就是不带cookie;还有两个参数，same-origin，意思就是同源请求带cookie；
         //  include,表示无论跨域还是同源请求都会带cookie        
-        credentials:"same-origin"
+        mode: "cors", // no-cors, cors, *same-origin
+        cache: "no-cache", // *default, no-cache, reload, force-cache, only-if-cached
+        redirect: "follow", // manual, *follow, error
+        referrer: "no-referrer", // no-referrer, *client
     });
 
   prom.then(function(response){
