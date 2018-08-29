@@ -36,4 +36,10 @@ let bag = {
     age   // same as age: age
     // ...
   };
+
+var name = "zhang";
+var age = 23;
+var o = {name,age}
+o.name //zhang
+
 ```
