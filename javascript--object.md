@@ -22,3 +22,8 @@ var obj = {
 
 obj.age // 99
 ```
+```
+let bag = {
+  [fruit + 'Computers']: 5 // bag.appleComputers = 5
+};
+```
