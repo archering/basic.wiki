@@ -3,7 +3,7 @@ there are seven language types in JavaScript. Six of them are called “primitiv
 javascript 中有7中类型的数据， 其中6中被称为基本数据类型。
 
 
-## Computed properties  可计算的属性，即这个属性是经过运算后加上去的。
+### Computed properties  可计算的属性，即这个属性是经过运算后加上去的。
 
 >  一般情况下，我们都是这样给一个 object 赋值的
 ```
@@ -22,8 +22,18 @@ var obj = {
 
 obj.age // 99
 ```
+> 还可以 表达式
 ```
 let bag = {
   [fruit + 'Computers']: 5 // bag.appleComputers = 5
 };
+```
+### Property value shorthand  {} 赋值的快捷方式
+
+```
+{
+    name, // same as name: name  如果属性key名字和 赋值的变量名相同，则可以省了value值
+    age   // same as age: age
+    // ...
+  };
 ```
