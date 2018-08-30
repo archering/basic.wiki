@@ -37,9 +37,9 @@ user.hi(); // John (the simple call works)  这里输出正常
 ```
 > 分解说明下最后一行
 
-（1） (user.name == "John" ? user.hi : user.bye)  这个部分相当于给一个你明变量赋值，值为一个**函数结构**
+（1） (user.name == "John" ? user.hi : user.bye)  这个部分相当于给一个匿名变量赋值，值为一个**函数结构**
 
-（2） （） ； 这部分相当于执行这个你明变量代表的函数
+（2） （） ； 这部分相当于执行这个匿名变量代表的函数
 
 ```
 表现形式如下：
@@ -47,4 +47,18 @@ var ano = (user.name == "John" ? user.hi : user.bye)
 ano// function () { .... }
 ano(); //执行，此时里面的this 就不知道是谁了
 ```
+> 为什么直接使用 user.hi() 执行没有问题呢，
+To make user.hi() calls work, JavaScript uses a trick – the dot '.' returns not a function, but a value of the special Reference Type.
+> 上面这句话，说的很明白，当你使用"." 或者 user["hi"]（） 这种形式进行执行函数时，user.hi 这个部分返回一个特殊的引用类型，叫“specification type”.  
+```
+这个类型的表现形式入下
+(base, name, strict)
 
+base is the object.
+name is the property.
+strict is true if use strict is in effect.
+
+```
+> When parentheses () are called on the Reference Type, they ***receive the full information *** about the object and its method, and can set the right this (=user in this case).
+
+> Any other operation ***like assignment hi = user.hi****  **discards** the reference type as a whole, takes the value of user.hi (a function) and passes it on. So any further operation “loses” this.
