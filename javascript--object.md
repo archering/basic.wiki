@@ -44,7 +44,7 @@ o.name //zhang
 
 ```
 
-###  reserved words 保留的关键词 是而已作为 object的key 存在的，除了 __proto__
+###  reserved words 保留的关键词 是可已作为 object的key 存在的，除了 __proto__
 ```
 let obj = {
   for: 1,
