@@ -43,3 +43,15 @@ var o = {name,age}
 o.name //zhang
 
 ```
+
+>  reserved words 保留的关键词 是而已作为 object的key 存在的，除了 __proto__
+```
+let obj = {
+  for: 1,
+  let: 2,
+  return: 3
+}
+
+alert( obj.for + obj.let + obj.return );  // 6
+```
+
