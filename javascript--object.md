@@ -1,5 +1,5 @@
 there are seven language types in JavaScript. Six of them are called “primitive”, because their values contain only a single thing (be it a string or a number or whatever).
-
+参考文档 http://javascript.info/object
 javascript 中有7中类型的数据， 其中6中被称为基本数据类型。
 
 
