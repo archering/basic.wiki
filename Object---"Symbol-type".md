@@ -46,6 +46,10 @@ alert( clone[id] ); // 123
 
 > 所有在程序中 出现的 symbol 都会注册到一个叫 Symbol的全局对象中。 
 
+>  这里需要注意，要想通过 Symbol.for()  找到相应的实例，需要通过Symbol.for("miaoshu") 去定义变量
+>  通过构造函数  var  a = Symbol("a") 是不能通过 Symbol.for("a") 回朔到的，只会新穿件一个 同名描述的 symbol实例
+>  Symbol.for  这种方式叫 global symbol registry 
+
 > retrival 一个symbol  ： 通过描述查找symbol
 ```
 let id = Symbol.for("id"); //  查找整个id的symbol，没有就会创建一个
