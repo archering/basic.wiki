@@ -1,4 +1,4 @@
-### dot 前面额对象决定this的实际归属
+### dot 前面de对象决定this的实际归属
 > javascript 中 函数内部的this, 只有在执行期间才能最终确定this最终代表的是谁。
 
 ```
