@@ -37,4 +37,14 @@ user.hi(); // John (the simple call works)  这里输出正常
 ```
 > 分解说明下最后一行
 
+（1） (user.name == "John" ? user.hi : user.bye)  这个部分相当于给一个你明变量赋值，值为一个**函数结构**
+
+（2） （） ； 这部分相当于执行这个你明变量代表的函数
+
+```
+表现形式如下：
+var ano = (user.name == "John" ? user.hi : user.bye)
+ano// function () { .... }
+ano(); //执行，此时里面的this 就不知道是谁了
+```
 
