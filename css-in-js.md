@@ -11,7 +11,7 @@ http://www.ruanyifeng.com/blog/2017/04/css_in_js.html
 
 简单说，就是一句话，不要写"行内样式"（inline style）和"行内脚本"（inline script）
 
-> React 出现以后，这个原则不再适用了。因为，React 是组件结构，强制要求把 HTML、CSS、JavaScript 写在一起
+> React 出现以后，这个原则不再适用了。因为，React 是组件结构，强制要求把 HTML、CSS、JavaScript 写在一起，有利于组件的隔离
 
 react 用js写html的技术叫 jSX
 React 对 CSS 封装非常简单，就是沿用了 DOM 的 style 属性对象
@@ -26,3 +26,5 @@ const style = {
 那么 有没有更好的办法，js写css。 可以 就是本文说道的 css in js。
 
 >  CSS in JS 的库至少有47种, 推荐大家用polished.js
+
+> "CSS 预处理器"（比如 Less 和 Sass，包括 PostCSS  和 css in js 不是一回事。
