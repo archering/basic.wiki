@@ -16,6 +16,7 @@
 ***
 > A CSS pseudo-class is a keyword added to a selector that specifies a special state of the **selected element**(s).
 
+> 特别指出  :first-child  是伪类，因为修饰的不是selector 修饰的是第一个子元素。 
 > 伪类修饰的是 selector的**状态**
 ```
 :active
