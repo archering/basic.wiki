@@ -63,7 +63,7 @@ user[id] //读出整个值
 
 > 通过symbol实例对象找到 描述 
 ```
-var sy = Symbol("name123");
+var sy = Symbol.for("name123");
 
 Symbol.keyFor(sy);// name123
 
