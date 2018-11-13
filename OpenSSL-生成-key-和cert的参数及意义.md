@@ -1,12 +1,14 @@
 openssl req -newkey rsa:2048 -new -nodes -x509 -days 365 -keyout key.pem -out cert.pem
 
+> unix command structure ：    command  options  arguments
+
 > req 指令
 
 req的基本功能主要有两个：生成证书请求和生成自签名证书。其他还有一些校验、查看请求文件等功能。
-> -new/ -x509   options 
+> -new/ -x509   【options】 
 
 当使用-new选取的时候，说明是要生成证书请求，当使用x509选项的时候，说明是要生成自签名证书
-> -key / -newkey  options 
+> -key / -newkey  【options】 
 
 key和newkey是互斥的，key是指定已有的密钥文件，而newkey是指在生成证书请求或者自签名证书的时候自动生成密钥，然后生成的密钥名称有keyout参数指定。
 
