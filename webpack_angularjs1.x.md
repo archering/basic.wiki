@@ -8,13 +8,17 @@
     
      mkdir src config
 
-     touch index.html
+     touch config/webpack.dev.js  //创建 开发环境的webpack配置文件
 
-     touch src/app.js
+     touch config/webpack.prod.js //发布环境的webpack配置文件
+
+     touch index.html //项目的主index.html
+
+     touch src/app.js 
 
 （3）安装webpack
    
-     npm install --save-dev webpack
+     npm install --save-dev webpack   //本地安装webpck4
 
 （4）babel
 
