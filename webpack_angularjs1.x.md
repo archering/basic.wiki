@@ -20,6 +20,8 @@
    
      npm install --save-dev webpack   //本地安装webpck4
 
+     npm install webpack-cli -g
+
 （4）babel  处理es6语法
 
     npm install --save-dev babel-loader @babel/core
