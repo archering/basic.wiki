@@ -20,7 +20,7 @@
    
      npm install --save-dev webpack   //本地安装webpck4
 
-（4）babel
+（4）babel  处理es6语法
 
     npm install --save-dev babel-loader @babel/core
 
@@ -34,6 +34,9 @@
         "presets" : ["@babel/preset-env"]
     }
 
+（5） 安装css处理loader
 
+      npm install css-loader --save-dev   处理普通css中的 @import url 等
 
+      npm install style-loader --save-dev  在html中插入标签<link> 嵌入css
 
