@@ -42,3 +42,8 @@
 
       npm install style-loader --save-dev  在html中插入标签<link> 嵌入css
 
+ (6) 安装相关plugins
+
+      npm install html-webpack-plugin --save-dev  把js,css 以标签形式插入html 模板
+
+      npm install mini-css-extract-plugin --save-dev // 将css文件已外联形式<link> 插入html模板的 <head>中     
